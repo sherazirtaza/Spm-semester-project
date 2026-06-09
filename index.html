@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBite — Food Delivery App UI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --saffron: #FF6B2B;
+    --saffron-light: #FF8C55;
+    --saffron-pale: #FFF0E8;
+    --charcoal: #1A1A2E;
+    --charcoal-mid: #16213E;
+    --charcoal-light: #0F3460;
+    --cream: #FFF8F2;
+    --cream-dark: #F5EDE4;
+    --green: #27AE60;
+    --green-light: #E8F8EF;
+    --red: #E74C3C;
+    --red-light: #FDECEA;
+    --gold: #F39C12;
+    --text-dark: #1A1A2E;
+    --text-mid: #5A5A7A;
+    --text-light: #9A9AB0;
+    --border: #EDE8E3;
+    --white: #FFFFFF;
+    --shadow-card: 0 8px 32px rgba(26,26,46,0.10);
+    --shadow-phone: 0 32px 80px rgba(26,26,46,0.28);
+    --radius-phone: 40px;
+    --radius-card: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--charcoal);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-mid) 60%, #1a0a00 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 60px 24px 80px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,43,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,43,0.15); border: 1px solid rgba(255,107,43,0.35);
+    color: var(--saffron-light); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--saffron); border-radius: 50%; animation: pulse-dot 1.5s infinite; }
+
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.7);} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 800; line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 .brand { color: var(--saffron); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.55); font-weight: 400;
+    margin: 20px auto 48px; max-width: 560px; line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    margin-bottom: 64px; flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--saffron); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; animation: float-cue 2.5s ease-in-out infinite;
+  }
+
+  .scroll-cue svg { opacity: 0.4; }
+
+  @keyframes float-cue { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 100px 24px;
+    max-width: 1400px; margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--saffron); margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: rgba(255,255,255,0.5); font-size: 17px; line-height: 1.7;
+    max-width: 520px; margin-bottom: 64px;
+  }
+
+  /* ── PHONE MOCKUP ── */
+  .phone {
+    width: 280px;
+    background: var(--charcoal);
+    border-radius: var(--radius-phone);
+    border: 2.5px solid rgba(255,255,255,0.12);
+    box-shadow: var(--shadow-phone), inset 0 0 0 1px rgba(255,255,255,0.04);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .phone-notch {
+    width: 90px; height: 26px;
+    background: var(--charcoal);
+    border-radius: 0 0 18px 18px;
+    margin: 0 auto; position: relative; z-index: 10;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  .phone-notch .cam { width: 10px; height: 10px; background: #222; border-radius: 50%; border: 2px solid #333; }
+  .phone-notch .speaker { width: 32px; height: 4px; background: #222; border-radius: 4px; }
+
+  .phone-screen {
+    background: var(--cream);
+    min-height: 520px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-home-bar {
+    height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--cream);
+  }
+
+  .phone-home-bar::after {
+    content: ''; width: 100px; height: 4px;
+    background: rgba(0,0,0,0.15); border-radius: 4px;
+  }
+
+  /* ── PHONES GRID ── */
+  .phones-row {
+    display: flex; gap: 32px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .phone-wrapper {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+
+  .phone-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .phone-label .badge {
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 700;
+  }
+
+  /* ═══════════════════════════════════════
+     SCREEN 1: CUSTOMER HOME
+  ═══════════════════════════════════════ */
+  .s1-header {
+    background: linear-gradient(160deg, var(--saffron) 0%, #e8520a 100%);
+    padding: 16px 18px 28px;
+    position: relative; overflow: hidden;
+  }
+
+  .s1-header::after {
+    content: '🍕';
+    position: absolute; right: -8px; bottom: -12px;
+    font-size: 72px; opacity: 0.15;
+  }
+
+  .s1-location {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .s1-location .pin { font-size: 14px; }
+  .s1-location .addr { font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 500; }
+  .s1-location .arrow { font-size: 10px; color: rgba(255,255,255,0.6); margin-left: 2px; }
+
+  .s1-greeting { font-size: 18px; font-weight: 800; color: white; line-height: 1.2; }
+  .s1-greeting span { opacity: 0.8; font-size: 13px; font-weight: 500; display: block; margin-bottom: 2px; }
+
+  .s1-search {
+    background: white; border-radius: 12px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; margin-top: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .s1-search .ico { font-size: 14px; opacity: 0.5; }
+  .s1-search .ph { font-size: 12px; color: #aaa; }
+
+  .s1-cats {
+    padding: 18px 18px 8px;
+    display: flex; gap: 10px; overflow-x: auto;
+  }
+
+  .s1-cat {
+    flex-shrink: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border: 2px solid transparent;
+  }
+
+  .s1-cat.active { border-color: var(--saffron); background: var(--saffron-pale); }
+
+  .s1-cat .emoji { font-size: 22px; }
+  .s1-cat .name { font-size: 10px; color: var(--text-mid); font-weight: 600; }
+  .s1-cat.active .name { color: var(--saffron); }
+
+  .s1-sec-title {
+    padding: 12px 18px 10px;
+    font-size: 14px; font-weight: 800; color: var(--text-dark);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .s1-sec-title span { font-size: 11px; color: var(--saffron); font-weight: 600; }
+
+  .s1-restaurant {
+    margin: 0 18px 14px;
+    background: white; border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+
+  .s1-rest-img {
+    height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+
+  .s1-rest-info { padding: 10px 12px; }
+  .s1-rest-name { font-size: 13px; font-weight: 800; color: var(--text-dark); }
+  .s1-rest-meta { display: flex; gap: 10px; margin-top: 4px; }
+  .s1-rest-meta span { font-size: 10px; color: var(--text-mid); display: flex; align-items: center; gap: 3px; }
+
+  .s1-promo {
+    margin: 0 18px 14px;
+    background: linear-gradient(120deg, #1A1A2E, #0F3460);
+    border-radius: 14px; padding: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .s1-promo-text { font-size: 13px; font-weight: 800; color: white; }
+  .s1-promo-sub { font-size: 10px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  .s1-promo-btn { background: var(--saffron); color: white; font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 8px; }
+
+  .s1-nav {
+    display: flex; justify-content: space-around;
+    padding: 10px 0 4px;
+    background: white; border-top: 1px solid var(--border);
+  }
+
+  .s1-nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .s1-nav-item .ico { font-size: 18px; }
+  .s1-nav-item .lbl { font-size: 9px; color: var(--text-light); font-weight: 600; }
+  .s1-nav-item.active .ico { filter: none; }
+  .s1-nav-item.active .lbl { color: var(--saffron); }
+
+  /* ═══════════════════════════════════════
+     SCREEN 2: ORDER TRACKING
+  ═══════════════════════════════════════ */
+  .s2-header {
+    background: var(--charcoal);
+    padding: 16px 18px 22px;
+  }
+
+  .s2-back { color: var(--saffron); font-size: 11px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+
+  .s2-title { font-size: 18px; font-weight: 800; color: white; }
+  .s2-id { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .s2-map {
+    height: 160px;
+    background: linear-gradient(160deg, #1a3a4a 0%, #0d2233 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .s2-map-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .s2-map-road-h {
+    position: absolute; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; left: 0; right: 0; top: 50%;
+  }
+
+  .s2-map-road-v {
+    position: absolute; width: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; top: 0; bottom: 0; left: 40%;
+  }
+
+  .s2-rider {
+    position: absolute; font-size: 24px;
+    animation: ride 3s ease-in-out infinite alternate;
+    filter: drop-shadow(0 2px 8px rgba(255,107,43,0.6));
+  }
+
+  @keyframes ride { from{left:20%;top:45%;} to{left:55%;top:42%;} }
+
+  .s2-dest { position: absolute; right: 20%; bottom: 20%; font-size: 20px; }
+
+  .s2-eta {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--saffron); color: white;
+    border-radius: 10px; padding: 6px 12px; text-align: center;
+  }
+
+  .s2-eta-num { font-size: 18px; font-weight: 800; line-height: 1; }
+  .s2-eta-label { font-size: 9px; opacity: 0.85; }
+
+  .s2-body { background: white; padding: 18px; flex: 1; }
+
+  .s2-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 18px; }
+
+  .s2-step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; position: relative; }
+
+  .s2-step:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 15px; top: 34px; width: 2px; height: calc(100% - 14px);
+    background: #E8E8E8;
+  }
+
+  .s2-step.done::after { background: var(--green); }
+  .s2-step.active::after { background: linear-gradient(var(--green), #E8E8E8); }
+
+  .s2-dot {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; border: 2px solid #E8E8E8; background: white;
+    position: relative; z-index: 1;
+  }
+
+  .s2-step.done .s2-dot { background: var(--green); border-color: var(--green); color: white; font-size: 11px; }
+  .s2-step.active .s2-dot { border-color: var(--saffron); background: var(--saffron-pale); font-size: 14px; animation: pulse-step 1.5s ease-in-out infinite; }
+
+  @keyframes pulse-step { 0%,100%{box-shadow:0 0 0 0 rgba(255,107,43,0.4);} 50%{box-shadow:0 0 0 8px rgba(255,107,43,0);} }
+
+  .s2-step-info {}
+  .s2-step-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+  .s2-step.done .s2-step-name { color: var(--green); }
+  .s2-step.active .s2-step-name { color: var(--saffron); }
+  .s2-step-desc { font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+  .s2-rider-card {
+    background: var(--cream); border-radius: 14px; padding: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .s2-rider-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--saffron); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .s2-rider-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+  .s2-rider-meta { font-size: 10px; color: var(--text-light); }
+  .s2-rider-actions { margin-left: auto; display: flex; gap: 8px; }
+  .s2-rider-btn { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .s2-rider-btn.call { background: var(--green-light); }
+  .s2-rider-btn.msg { background: var(--saffron-pale); }
+
+  /* ═══════════════════════════════════════
+     SCREEN 3: RESTAURANT DASHBOARD
+  ═══════════════════════════════════════ */
+  .s3-screen { background: #F7F3EF; min-height: 520px; }
+
+  .s3-header {
+    background: var(--charcoal-mid);
+    padding: 16px 18px;
+  }
+
+  .s3-rest-name { font-size: 16px; font-weight: 800; color: white; }
+  .s3-status { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .s3-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse-dot 1.5s infinite; }
+  .s3-status .lbl { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+  .s3-stats {
+    padding: 14px 18px 10px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  }
+
+  .s3-stat-card {
+    background: white; border-radius: 12px; padding: 10px;
+    text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .s3-stat-val { font-size: 20px; font-weight: 800; color: var(--text-dark); }
+  .s3-stat-lbl { font-size: 9px; color: var(--text-light); margin-top: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .s3-tabs {
+    display: flex; padding: 0 18px; gap: 0;
+    border-bottom: 2px solid #E8E3DC;
+    margin-bottom: 12px;
+  }
+
+  .s3-tab {
+    font-size: 11px; font-weight: 700; padding: 8px 12px;
+    color: var(--text-light); cursor: pointer; border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+
+  .s3-tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+
+  .s3-order {
+    margin: 0 18px 10px;
+    background: white; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+
+  .s3-order-header {
+    padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #F0EBE5;
+  }
+
+  .s3-order-id { font-size: 12px; font-weight: 800; color: var(--text-dark); }
+  .s3-order-time { font-size: 10px; color: var(--text-light); }
+
+  .s3-order-badge {
+    padding: 3px 9px; border-radius: 100px;
+    font-size: 9px; font-weight: 700;
+  }
+
+  .badge-new { background: #FFF0E8; color: var(--saffron); }
+  .badge-prep { background: #FFF8E1; color: var(--gold); }
+  .badge-ready { background: var(--green-light); color: var(--green); }
+
+  .s3-order-items { padding: 10px 12px; }
+  .s3-order-item { font-size: 11px; color: var(--text-mid); display: flex; justify-content: space-between; margin-bottom: 3px; }
+
+  .s3-order-footer {
+    padding: 8px 12px;
+    background: #FAFAF8; border-top: 1px solid #F0EBE5;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .s3-order-total { font-size: 13px; font-weight: 800; color: var(--text-dark); }
+  .s3-accept-btn { background: var(--green); color: white; font-size: 10px; font-weight: 700; padding: 6px 14px; border-radius: 8px; }
+  .s3-reject-btn { background: #FDECEA; color: var(--red); font-size: 10px; font-weight: 700; padding: 6px 10px; border-radius: 8px; margin-right: 6px; }
+
+  /* ═══════════════════════════════════════
+     SCREEN 4: DELIVERY PARTNER
+  ═══════════════════════════════════════ */
+  .s4-screen { background: var(--charcoal); min-height: 520px; }
+
+  .s4-header { padding: 16px 18px 14px; }
+  .s4-name { font-size: 15px; font-weight: 800; color: white; }
+  .s4-avail { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .s4-toggle {
+    width: 40px; height: 22px; background: var(--green); border-radius: 100px;
+    position: relative;
+  }
+
+  .s4-toggle::after {
+    content: ''; position: absolute; top: 2px; right: 2px;
+    width: 18px; height: 18px; background: white; border-radius: 50%;
+  }
+
+  .s4-avail-lbl { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+  .s4-map {
+    height: 180px;
+    background: linear-gradient(160deg, #0f2a3a 0%, #081a28 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .s4-map-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .s4-my-loc {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px; height: 20px;
+    background: var(--saffron); border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(255,107,43,0.25), 0 0 0 12px rgba(255,107,43,0.1);
+    animation: pulse-loc 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-loc { 0%,100%{box-shadow:0 0 0 6px rgba(255,107,43,0.25),0 0 0 12px rgba(255,107,43,0.1);} 50%{box-shadow:0 0 0 10px rgba(255,107,43,0.1),0 0 0 20px rgba(255,107,43,0.05);} }
+
+  .s4-route-line {
+    position: absolute; left: 30%; top: 30%; right: 20%; bottom: 20%;
+    border: 2px dashed rgba(255,107,43,0.5); border-radius: 20px;
+  }
+
+  .s4-pickup { position: absolute; left: 30%; top: 28%; font-size: 18px; }
+  .s4-dropoff { position: absolute; right: 18%; bottom: 18%; font-size: 18px; }
+
+  .s4-order-card {
+    margin: 14px 18px;
+    background: linear-gradient(135deg, rgba(255,107,43,0.15) 0%, rgba(255,107,43,0.05) 100%);
+    border: 1px solid rgba(255,107,43,0.3);
+    border-radius: 16px; padding: 14px;
+  }
+
+  .s4-order-tag { font-size: 10px; font-weight: 700; color: var(--saffron); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .s4-order-rest { font-size: 15px; font-weight: 800; color: white; }
+  .s4-order-addr { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+  .s4-order-detail {
+    display: flex; gap: 10px; margin-top: 12px;
+  }
+
+  .s4-detail { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 8px 12px; flex: 1; text-align: center; }
+  .s4-detail-val { font-size: 16px; font-weight: 800; color: white; }
+  .s4-detail-lbl { font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 1px; text-transform: uppercase; }
+
+  .s4-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+  .s4-btn {
+    flex: 1; padding: 11px; border-radius: 12px;
+    font-size: 12px; font-weight: 700; text-align: center;
+  }
+
+  .s4-btn.primary { background: var(--saffron); color: white; }
+  .s4-btn.secondary { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+
+  .s4-earnings {
+    margin: 0 18px;
+    background: rgba(255,255,255,0.05); border-radius: 14px; padding: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .s4-earn-lbl { font-size: 11px; color: rgba(255,255,255,0.45); }
+  .s4-earn-val { font-size: 22px; font-weight: 800; color: var(--green); }
+  .s4-earn-del { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  /* ═══════════════════════════════════════
+     SCREEN 5: MENU / ITEM DETAIL
+  ═══════════════════════════════════════ */
+  .s5-screen { background: white; }
+
+  .s5-hero {
+    height: 130px; background: linear-gradient(160deg, #FF8C55, #E8520A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px; position: relative;
+  }
+
+  .s5-hero .back-btn {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(255,255,255,0.2); border-radius: 50%;
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: white;
+  }
+
+  .s5-hero .fav-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.2); border-radius: 50%;
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .s5-body { padding: 16px 18px; }
+
+  .s5-item-name { font-size: 19px; font-weight: 800; color: var(--text-dark); }
+  .s5-item-rest { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+  .s5-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+
+  .s5-rating { display: flex; align-items: center; gap: 4px; background: var(--saffron-pale); border-radius: 8px; padding: 4px 8px; }
+  .s5-rating .star { font-size: 11px; }
+  .s5-rating .val { font-size: 12px; font-weight: 700; color: var(--saffron); }
+
+  .s5-badge { padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 700; }
+  .s5-badge.veg { background: var(--green-light); color: var(--green); }
+  .s5-badge.spicy { background: var(--red-light); color: var(--red); }
+
+  .s5-price { margin-left: auto; font-size: 22px; font-weight: 800; color: var(--text-dark); }
+
+  .s5-desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-top: 14px; }
+
+  .s5-customise { font-size: 13px; font-weight: 800; color: var(--text-dark); margin: 16px 0 10px; }
+
+  .s5-option {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+  }
+
+  .s5-opt-name { font-size: 12px; color: var(--text-dark); font-weight: 500; }
+  .s5-opt-price { font-size: 11px; color: var(--text-mid); }
+
+  .s5-radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); background: white;
+  }
+
+  .s5-radio.sel { border-color: var(--saffron); background: var(--saffron); box-shadow: inset 0 0 0 3px white; }
+
+  .s5-qty { display: flex; align-items: center; gap: 14px; margin-top: 16px; justify-content: center; }
+  .s5-qty-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--saffron); color: white; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .s5-qty-num { font-size: 20px; font-weight: 800; color: var(--text-dark); min-width: 24px; text-align: center; }
+
+  .s5-add-btn {
+    background: var(--saffron); color: white;
+    border-radius: 14px; padding: 13px;
+    font-size: 14px; font-weight: 800;
+    text-align: center; margin-top: 16px;
+    box-shadow: 0 6px 20px rgba(255,107,43,0.4);
+  }
+
+  /* ═══════════════════════════════════════
+     FEATURES SECTION
+  ═══════════════════════════════════════ */
+  .bg-dark { background: var(--charcoal-mid); }
+  .bg-cream { background: #FFF8F2; }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 28px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--saffron), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(255,107,43,0.25); }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon { font-size: 36px; margin-bottom: 16px; }
+  .feature-title { font-size: 17px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .feature-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ═══════════════════════════════════════
+     SPM SECTION
+  ═══════════════════════════════════════ */
+  .spm-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .spm-card {
+    border-radius: 16px; padding: 22px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+
+  .spm-card .num { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; color: var(--saffron); opacity: 0.25; }
+  .spm-card .title { font-size: 15px; font-weight: 800; color: var(--text-dark); margin-top: -8px; }
+  .spm-card .desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-top: 6px; }
+
+  /* ═══════════════════════════════════════
+     TIMELINE BAR SECTION
+  ═══════════════════════════════════════ */
+  .timeline-bar {
+    display: flex; gap: 0; overflow-x: auto;
+    padding-bottom: 16px;
+  }
+
+  .tl-phase {
+    flex: 1; min-width: 120px;
+    padding: 16px 14px;
+    position: relative;
+  }
+
+  .tl-phase::after {
+    content: '▶'; position: absolute;
+    right: -8px; top: 50%; transform: translateY(-50%);
+    color: rgba(255,255,255,0.15); font-size: 14px;
+    z-index: 1;
+  }
+
+  .tl-phase:last-child::after { display: none; }
+
+  .tl-bar {
+    height: 8px; border-radius: 4px; margin-bottom: 10px;
+  }
+
+  .tl-phase-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+  .tl-phase-dur { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+  /* ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ */
+  .footer {
+    background: #0D0D1A; padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-brand { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--saffron); }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.3); margin-top: 6px; }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.15); margin-top: 32px; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .phones-row { flex-direction: column; align-items: center; }
+    .hero-stats { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    SPM Project · Food Delivery App UI Design
+  </div>
+
+  <h1>
+    <span class="brand">Quick</span>Bite<br>
+    App UI
+  </h1>
+
+  <p class="hero-sub">
+    A complete UI design system for a food delivery platform — covering Customer, Restaurant, and Delivery Partner interfaces.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">App Screens</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">User Roles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">90</div>
+      <div class="stat-label">Day Timeline</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$151K</div>
+      <div class="stat-label">Budget</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CUSTOMER SCREENS
+══════════════════════════════════════════ -->
+<div style="background: linear-gradient(180deg, #1A1A2E 0%, #16213E 100%); padding: 80px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label">Customer Interface</div>
+    <h2 class="section-title" style="color:white;">Order food, anytime.</h2>
+    <p class="section-desc">Browse restaurants, track orders live, and discover deals — all in one seamless experience.</p>
+
+    <div class="phones-row">
+
+      <!-- Phone 1: Customer Home -->
+      <div class="phone-wrapper">
+        <div class="phone-label">
+          <span>Home Screen</span>
+          <span class="badge" style="background:rgba(255,107,43,0.2);color:#FF8C55;">Customer</span>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"><div class="cam"></div><div class="speaker"></div><div class="cam"></div></div>
+          <div class="phone-screen">
+            <!-- Header -->
+            <div class="s1-header">
+              <div class="s1-location">
+                <span class="pin">📍</span>
+                <span class="addr">Home — 42 Maple Street</span>
+                <span class="arrow">▾</span>
+              </div>
+              <div class="s1-greeting">
+                <span>Good afternoon, Alex 👋</span>
+                What would you like today?
+              </div>
+              <div class="s1-search">
+                <span class="ico">🔍</span>
+                <span class="ph">Search restaurants or dishes...</span>
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="s1-cats">
+              <div class="s1-cat active"><span class="emoji">🍕</span><span class="name">Pizza</span></div>
+              <div class="s1-cat"><span class="emoji">🍔</span><span class="name">Burgers</span></div>
+              <div class="s1-cat"><span class="emoji">🍜</span><span class="name">Noodles</span></div>
+              <div class="s1-cat"><span class="emoji">🍣</span><span class="name">Sushi</span></div>
+              <div class="s1-cat"><span class="emoji">🥗</span><span class="name">Salads</span></div>
+            </div>
+
+            <!-- Promo -->
+            <div class="s1-promo">
+              <div>
+                <div class="s1-promo-text">50% OFF first order 🎉</div>
+                <div class="s1-promo-sub">Use code QUICKBITE50</div>
+              </div>
+              <div class="s1-promo-btn">Grab it</div>
+            </div>
+
+            <!-- Restaurant Cards -->
+            <div class="s1-sec-title">🔥 Near You <span>See all</span></div>
+
+            <div class="s1-restaurant">
+              <div class="s1-rest-img" style="background:linear-gradient(135deg,#FF8C55,#E8520A);">🍕</div>
+              <div class="s1-rest-info">
+                <div class="s1-rest-name">Luigi's Pizzeria</div>
+                <div class="s1-rest-meta">
+                  <span>⭐ 4.8</span>
+                  <span>🕐 22 min</span>
+                  <span>🚴 Free delivery</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s1-restaurant">
+              <div class="s1-rest-img" style="background:linear-gradient(135deg,#2980B9,#1ABC9C);">🍔</div>
+              <div class="s1-rest-info">
+                <div class="s1-rest-name">The Grill House</div>
+                <div class="s1-rest-meta">
+                  <span>⭐ 4.6</span>
+                  <span>🕐 30 min</span>
+                  <span>🚴 $1.99</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="s1-nav">
+              <div class="s1-nav-item active"><span class="ico">🏠</span><span class="lbl">Home</span></div>
+              <div class="s1-nav-item"><span class="ico">🔍</span><span class="lbl">Search</span></div>
+              <div class="s1-nav-item"><span class="ico">📋</span><span class="lbl">Orders</span></div>
+              <div class="s1-nav-item"><span class="ico">👤</span><span class="lbl">Profile</span></div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+
+      <!-- Phone 2: Order Tracking -->
+      <div class="phone-wrapper" style="margin-top: 48px;">
+        <div class="phone-label">
+          <span>Live Tracking</span>
+          <span class="badge" style="background:rgba(39,174,96,0.2);color:#2ECC71;">Live</span>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"><div class="cam"></div><div class="speaker"></div><div class="cam"></div></div>
+          <div class="phone-screen">
+            <div class="s2-header">
+              <div class="s2-back">← Back to Orders</div>
+              <div class="s2-title">Your order is on its way!</div>
+              <div class="s2-id">Order #QB-2847 · Luigi's Pizzeria</div>
+            </div>
+
+            <!-- Map -->
+            <div class="s2-map">
+              <div class="s2-map-grid"></div>
+              <div class="s2-map-road-h"></div>
+              <div class="s2-map-road-v"></div>
+              <div class="s2-rider">🛵</div>
+              <div class="s2-dest">📍</div>
+              <div class="s2-eta">
+                <div class="s2-eta-num">14</div>
+                <div class="s2-eta-label">min away</div>
+              </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="s2-body">
+              <div class="s2-steps">
+                <div class="s2-step done">
+                  <div class="s2-dot">✓</div>
+                  <div class="s2-step-info">
+                    <div class="s2-step-name">Order Confirmed</div>
+                    <div class="s2-step-desc">2:14 PM · Payment successful</div>
+                  </div>
+                </div>
+                <div class="s2-step done">
+                  <div class="s2-dot">✓</div>
+                  <div class="s2-step-info">
+                    <div class="s2-step-name">Preparing Your Food</div>
+                    <div class="s2-step-desc">2:18 PM · Chef is cooking</div>
+                  </div>
+                </div>
+                <div class="s2-step active">
+                  <div class="s2-dot">🛵</div>
+                  <div class="s2-step-info">
+                    <div class="s2-step-name">Out for Delivery</div>
+                    <div class="s2-step-desc">Rider picked up at 2:34 PM</div>
+                  </div>
+                </div>
+                <div class="s2-step">
+                  <div class="s2-dot">🏠</div>
+                  <div class="s2-step-info">
+                    <div class="s2-step-name">Delivered</div>
+                    <div class="s2-step-desc">Est. 2:48 PM</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rider Card -->
+              <div class="s2-rider-card">
+                <div class="s2-rider-avatar">🧑</div>
+                <div>
+                  <div class="s2-rider-name">Marcus T.</div>
+                  <div class="s2-rider-meta">⭐ 4.9 · 1,240 deliveries</div>
+                </div>
+                <div class="s2-rider-actions">
+                  <div class="s2-rider-btn call">📞</div>
+                  <div class="s2-rider-btn msg">💬</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+
+      <!-- Phone 3: Item Detail -->
+      <div class="phone-wrapper">
+        <div class="phone-label">
+          <span>Item Detail</span>
+          <span class="badge" style="background:rgba(255,107,43,0.2);color:#FF8C55;">Menu</span>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"><div class="cam"></div><div class="speaker"></div><div class="cam"></div></div>
+          <div class="phone-screen s5-screen">
+            <div class="s5-hero">
+              <div class="back-btn">←</div>
+              🍕
+              <div class="fav-btn">🤍</div>
+            </div>
+            <div class="s5-body">
+              <div class="s5-item-name">Margherita Pizza</div>
+              <div class="s5-item-rest">Luigi's Pizzeria · Italian</div>
+              <div class="s5-row">
+                <div class="s5-rating"><span class="star">⭐</span><span class="val">4.9</span></div>
+                <span class="s5-badge veg">🥦 Veg</span>
+                <span class="s5-badge spicy">🌶 Mild</span>
+                <div class="s5-price">$12.99</div>
+              </div>
+              <div class="s5-desc">Classic thin-crust pizza with San Marzano tomatoes, fresh mozzarella, and basil. Made in our wood-fired oven.</div>
+
+              <div class="s5-customise">Crust Type</div>
+              <div class="s5-option">
+                <div><div class="s5-opt-name">Thin Crust</div><div class="s5-opt-price">Included</div></div>
+                <div class="s5-radio sel"></div>
+              </div>
+              <div class="s5-option">
+                <div><div class="s5-opt-name">Thick Crust</div><div class="s5-opt-price">+$1.00</div></div>
+                <div class="s5-radio"></div>
+              </div>
+              <div class="s5-option">
+                <div><div class="s5-opt-name">Stuffed Crust</div><div class="s5-opt-price">+$2.50</div></div>
+                <div class="s5-radio"></div>
+              </div>
+
+              <div class="s5-qty">
+                <div class="s5-qty-btn">−</div>
+                <div class="s5-qty-num">1</div>
+                <div class="s5-qty-btn">+</div>
+              </div>
+
+              <div class="s5-add-btn">Add to Cart — $12.99</div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     RESTAURANT & DELIVERY PARTNER
+══════════════════════════════════════════ -->
+<div style="background: #0F0F1F; padding: 80px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+
+    <div class="phones-row">
+
+      <!-- Phone 4: Restaurant Dashboard -->
+      <div class="phone-wrapper">
+        <div class="phone-label">
+          <span>Order Dashboard</span>
+          <span class="badge" style="background:rgba(243,156,18,0.2);color:#F39C12;">Restaurant</span>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"><div class="cam"></div><div class="speaker"></div><div class="cam"></div></div>
+          <div class="phone-screen s3-screen">
+            <div class="s3-header">
+              <div class="s3-rest-name">🍕 Luigi's Pizzeria</div>
+              <div class="s3-status">
+                <div class="dot"></div>
+                <span class="lbl">Open · Accepting Orders</span>
+              </div>
+            </div>
+
+            <div class="s3-stats">
+              <div class="s3-stat-card">
+                <div class="s3-stat-val" style="color:#FF6B2B;">12</div>
+                <div class="s3-stat-lbl">New</div>
+              </div>
+              <div class="s3-stat-card">
+                <div class="s3-stat-val" style="color:#F39C12;">5</div>
+                <div class="s3-stat-lbl">Preparing</div>
+              </div>
+              <div class="s3-stat-card">
+                <div class="s3-stat-val" style="color:#27AE60;">$842</div>
+                <div class="s3-stat-lbl">Today</div>
+              </div>
+            </div>
+
+            <div class="s3-tabs">
+              <div class="s3-tab active">New (3)</div>
+              <div class="s3-tab">Preparing</div>
+              <div class="s3-tab">Ready</div>
+              <div class="s3-tab">Done</div>
+            </div>
+
+            <!-- Order 1 -->
+            <div class="s3-order">
+              <div class="s3-order-header">
+                <div>
+                  <div class="s3-order-id">#QB-2847</div>
+                  <div class="s3-order-time">2 min ago · Table / Delivery</div>
+                </div>
+                <div class="s3-order-badge badge-new">NEW</div>
+              </div>
+              <div class="s3-order-items">
+                <div class="s3-order-item"><span>1× Margherita Pizza (Thin)</span><span>$12.99</span></div>
+                <div class="s3-order-item"><span>1× Garlic Bread</span><span>$4.99</span></div>
+                <div class="s3-order-item"><span>2× Coke 330ml</span><span>$5.98</span></div>
+              </div>
+              <div class="s3-order-footer">
+                <div class="s3-order-total">$23.96</div>
+                <div style="display:flex;">
+                  <div class="s3-reject-btn">✕ Reject</div>
+                  <div class="s3-accept-btn">✓ Accept</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="s3-order">
+              <div class="s3-order-header">
+                <div>
+                  <div class="s3-order-id">#QB-2845</div>
+                  <div class="s3-order-time">8 min ago</div>
+                </div>
+                <div class="s3-order-badge badge-prep">PREPARING</div>
+              </div>
+              <div class="s3-order-items">
+                <div class="s3-order-item"><span>2× Pepperoni Pizza</span><span>$31.98</span></div>
+              </div>
+              <div class="s3-order-footer">
+                <div class="s3-order-total">$31.98</div>
+                <div class="s3-accept-btn" style="background:#F39C12;">Mark Ready →</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+
+      <!-- Divider text -->
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;">
+        <div style="width:1px;height:80px;background:rgba(255,255,255,0.08);"></div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase;writing-mode:vertical-rl;">User Roles</div>
+        <div style="width:1px;height:80px;background:rgba(255,255,255,0.08);"></div>
+      </div>
+
+      <!-- Phone 5: Delivery Partner -->
+      <div class="phone-wrapper" style="margin-top: 48px;">
+        <div class="phone-label">
+          <span>Rider Console</span>
+          <span class="badge" style="background:rgba(39,174,96,0.2);color:#2ECC71;">Delivery</span>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"><div class="cam"></div><div class="speaker"></div><div class="cam"></div></div>
+          <div class="phone-screen s4-screen">
+            <div class="s4-header">
+              <div class="s4-name">🏍️ Marcus T. — Rider #042</div>
+              <div class="s4-avail">
+                <div class="s4-toggle"></div>
+                <span class="s4-avail-lbl">Available for orders</span>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div class="s4-map">
+              <div class="s4-map-grid"></div>
+              <div class="s4-route-line"></div>
+              <div class="s4-my-loc"></div>
+              <div class="s4-pickup">🍕</div>
+              <div class="s4-dropoff">📍</div>
+            </div>
+
+            <!-- Active Order -->
+            <div class="s4-order-card">
+              <div class="s4-order-tag">📦 Active Delivery</div>
+              <div class="s4-order-rest">Luigi's Pizzeria</div>
+              <div class="s4-order-addr">→ 42 Maple Street, Unit 3B</div>
+
+              <div class="s4-order-detail">
+                <div class="s4-detail">
+                  <div class="s4-detail-val">1.8</div>
+                  <div class="s4-detail-lbl">km away</div>
+                </div>
+                <div class="s4-detail">
+                  <div class="s4-detail-val">14</div>
+                  <div class="s4-detail-lbl">min ETA</div>
+                </div>
+                <div class="s4-detail">
+                  <div class="s4-detail-val" style="color:#27AE60;">$4.20</div>
+                  <div class="s4-detail-lbl">Earnings</div>
+                </div>
+              </div>
+
+              <div class="s4-actions">
+                <div class="s4-btn primary">🧭 Navigate</div>
+                <div class="s4-btn secondary">📞 Call</div>
+              </div>
+            </div>
+
+            <!-- Earnings -->
+            <div class="s4-earnings">
+              <div>
+                <div class="s4-earn-lbl">Today's Earnings</div>
+                <div class="s4-earn-del">12 deliveries completed</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="s4-earn-val">$68.40</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════ -->
+<section style="background: var(--charcoal); padding: 100px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label">Core Features</div>
+    <h2 class="section-title" style="color:white; margin-bottom: 16px;">Built for speed,<br>designed for trust.</h2>
+    <p class="section-desc">Every feature designed around the three users who matter: the customer, the restaurant, and the rider.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <div class="feature-title">Real-Time GPS Tracking</div>
+        <div class="feature-desc">Live rider location updated every 5 seconds. Customers see exactly where their order is at all times.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div class="feature-title">Secure Payments</div>
+        <div class="feature-desc">Card, wallet, and COD options. PCI-DSS compliant payment gateway with instant confirmation.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">Smart Notifications</div>
+        <div class="feature-desc">Push alerts at every order milestone. Restaurants and riders get instant pings for new orders.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Restaurant Analytics</div>
+        <div class="feature-desc">Live revenue, order volume, and top-selling item dashboards for restaurant owners.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">Ratings & Reviews</div>
+        <div class="feature-desc">Post-delivery feedback for restaurants and riders. Drives quality through transparency.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Safety & Compliance</div>
+        <div class="feature-desc">Rider verification, food hygiene badges, and contact-free delivery options built in.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SPM OVERVIEW SECTION
+══════════════════════════════════════════ -->
+<section style="background: #FFF8F2; padding: 100px 24px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label" style="color: var(--saffron);">SPM Report Summary</div>
+    <h2 class="section-title" style="color: var(--text-dark); margin-bottom: 16px;">Project at a glance.</h2>
+    <p style="color: var(--text-mid); font-size: 17px; line-height: 1.7; max-width: 520px; margin-bottom: 56px;">
+      90 working days, 6 phases, one goal: a food delivery app that works for everyone.
+    </p>
+
+    <div class="spm-grid">
+      <div class="spm-card">
+        <div class="num">01</div>
+        <div class="title">Project Objectives</div>
+        <div class="desc">Cross-platform app for iOS & Android. Scalable cloud backend. 1,000+ concurrent users supported.</div>
+      </div>
+      <div class="spm-card">
+        <div class="num">02</div>
+        <div class="title">Work Breakdown</div>
+        <div class="desc">25 work packages across 6 phases: Initiation, Planning, Development, Testing, Deployment, Closure.</div>
+      </div>
+      <div class="spm-card">
+        <div class="num">03</div>
+        <div class="title">Team & Resources</div>
+        <div class="desc">13-person team including PM, architects, 7 developers, QA engineers, and DevOps. Budget: $151,635.</div>
+      </div>
+      <div class="spm-card">
+        <div class="num">04</div>
+        <div class="title">Critical Path</div>
+        <div class="desc">T1→T2→T3→T6→T8→T12→T13→T15→T16→T17. Backend APIs are the key bottleneck at 20 days.</div>
+      </div>
+      <div class="spm-card">
+        <div class="num">05</div>
+        <div class="title">Dependencies</div>
+        <div class="desc">17 tasks mapped with Finish-to-Start and Start-to-Start relationships. Parallel frontend tracks reduce duration.</div>
+      </div>
+      <div class="spm-card">
+        <div class="num">06</div>
+        <div class="title">Timeline</div>
+        <div class="desc">Jan 02 – May 23, 2025. 7 formal milestones with stakeholder gate reviews at each phase end.</div>
+      </div>
+    </div>
+
+    <!-- Timeline bar -->
+    <div style="margin-top: 56px;">
+      <div style="font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px;">Project Timeline — 90 Working Days</div>
+      <div style="background: var(--charcoal); border-radius: 16px; padding: 20px; display: flex; gap: 0; overflow-x: auto;">
+        <div class="tl-phase">
+          <div class="tl-bar" style="background:#3B82F6; width:90%;"></div>
+          <div class="tl-phase-name">Initiation</div>
+          <div class="tl-phase-dur">10 days</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-bar" style="background:#10B981; width:90%;"></div>
+          <div class="tl-phase-name">Planning</div>
+          <div class="tl-phase-dur">18 days</div>
+        </div>
+        <div class="tl-phase" style="flex: 2.5;">
+          <div class="tl-bar" style="background:#FF6B2B; width:90%;"></div>
+          <div class="tl-phase-name">Development</div>
+          <div class="tl-phase-dur">45 days</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-bar" style="background:#A855F7; width:90%;"></div>
+          <div class="tl-phase-name">Testing</div>
+          <div class="tl-phase-dur">17 days</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-bar" style="background:#06B6D4; width:90%;"></div>
+          <div class="tl-phase-name">Deployment</div>
+          <div class="tl-phase-dur">7 days</div>
+        </div>
+        <div class="tl-phase" style="border:none;">
+          <div class="tl-bar" style="background:#F59E0B; width:90%;"></div>
+          <div class="tl-phase-name">Closure</div>
+          <div class="tl-phase-dur">10 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-brand">🍕 QuickBite</div>
+  <div class="footer-tagline">Food Delivery App · UI Design Showcase</div>
+  <div class="footer-note">
+    Software Project Management (SPM) · Food Delivery App Planning<br>
+    Academic Project · UI/UX Design Component · 2025
+  </div>
+</footer>
+
+</body>
+</html>
